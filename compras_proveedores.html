@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Registrar Compra</title>
+<link rel="stylesheet" href="CSSP03.css" />
+</head>
+<body>
+
+<header class="contenidoPrincipal">
+  <nav class="navegacionPrincipal">
+    <a href="index.html">
+      <img src="Imagenes/logo.png" alt="Logo Unicorn" class="navLogo" />
+    </a>
+    <ul class="navMenu">
+      <li><a href="registro.html">Clientes</a></li>
+      <li><a href="proveedores.html">Proveedores</a></li>
+      <li><a href="consultas.html">Consultas</a></li>
+      <li><a href="compras.html">Compras</a></li>
+    </ul>
+    <ul class="navMenuDerecha">
+      <li><a href="#"><i class="fas fa-search"></i> Buscar</a></li>
+    </ul>
+  </nav>
+  <hr>
+</header>
+
+<section class="contenidoPrincipal">
+  <h2 style="text-align:center; color:#b94e48; margin:30px 0;">Registrar Compra a Proveedor</h2>
+
+  <form id="formFactura" style="max-width:800px; margin:auto; background:#fff; padding:30px; border:2px solid #eee; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+    <label style="font-weight:bold;">Proveedor:
+      <select id="proveedor" required style="width:100%; margin:10px 0; padding:8px; border:1px solid #ccc; border-radius:6px;"></select>
+    </label>
+
+    <div id="productos">
+      <h4 style="margin:20px 0 10px;">Productos</h4>
+      <div class="producto" style="display:flex; gap:10px; margin-bottom:10px;">
+        <input type="text" placeholder="Nombre del producto" class="nombre" required style="flex:2; padding:6px;" />
+        <input type="number" placeholder="Cantidad" class="cantidad" required style="flex:1; padding:6px;" />
+        <input type="number" placeholder="Precio unitario" class="precio" required style="flex:1; padding:6px;" />
+        <button type="button" class="eliminar boton" style="padding:4px 10px;">❌</button>
+      </div>
+    </div>
+
+    <button type="button" id="agregarProducto" class="boton" style="margin-top:10px;">Agregar otro producto</button>
+    <br><br>
+    <button type="submit" class="boton">Registrar Factura</button>
+  </form>
+</section>
+
+<footer class="piePagina">
+  © 2025 Calzado Style. Todos los derechos reservados.
+</footer>
+
+<script src="compras.js"></script>
+</body>
+</html>

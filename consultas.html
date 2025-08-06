@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consultas de Registros</title>
+  <link rel="stylesheet" href="CSSP03.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" />
+  <style>
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #b94e48;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .boton {
+      display: block;
+      margin: 20px auto;
+      background-color: #b94e48;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .admin-controls {
+      display: flex;
+      gap: 5px;
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      color: white;
+    }
+    .btn-edit {
+      background-color: #f0ad4e;
+    }
+    .btn-delete {
+      background-color: #d9534f;
+    }
+    .edit-form {
+      display: none;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+<header class="contenidoPrincipal">
+  <nav class="navegacionPrincipal">
+    <a href="index.html"><img src="Imagenes/logo.png" alt="Logo Unicorn" class="navLogo" /></a>
+    <ul class="navMenu">
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="consultas.html">Consultas</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contenidoPrincipal">
+  <h2 style="color:#b94e48; margin:30px 0;">Usuarios Registrados</h2>
+  <div id="listaUsuarios" style="max-width:90%; margin:auto;"></div>
+
+  <h2 style="color:#b94e48; margin:30px 0;">Proveedores Registrados</h2>
+  <div id="listaProveedores" style="max-width:90%; margin:auto;"></div>
+</section>
+
+<footer class="piePagina">© 2025 Calzado Style. Todos los derechos reservados.</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const isAdmin = sessionStorage.getItem('adminAccess') === 'granted';
+
+  // 👤 Usuarios
+  function mostrarUsuarios() {
+    const usuarios = JSON.parse(localStorage.getItem("usuariosRegistrados")) || [];
+    const div = document.getElementById("listaUsuarios");
+    div.innerHTML = "";
+
+    if (isAdmin) {
+      // Modo administrador: mostrar tabla con acciones
+      if (usuarios.length === 0) {
+        div.innerHTML = "<p>No hay usuarios registrados</p>";
+        return;
+      }
+
+      const table = document.createElement('table');
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${usuarios.map((usuario, index) => `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${usuario.nombre}</td>
+              <td>${usuario.correo}</td>
+              <td>${usuario.telefono}</td>
+              <td>${usuario.direccion}</td>
+              <td class="admin-controls">
+                <button class="btn-sm btn-edit" onclick="editarUsuario(${index})">Editar</button>
+                <button class="btn-sm btn-delete" onclick="eliminarUsuario(${index})">Eliminar</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+      div.appendChild(table);
+    } else {
+      // Modo normal: mostrar lista simple
+      usuarios.forEach((u, i) => {
+        const item = document.createElement("div");
+        item.textContent = `${i + 1}. ${u.nombre} - ${u.correo} - ${u.telefono}`;
+        div.appendChild(item);
+      });
+    }
+  }
+
+  // 🏢 Proveedores
+  function mostrarProveedores() {
+    const proveedores = JSON.parse(localStorage.getItem("proveedoresRegistrados")) || [];
+    const div = document.getElementById("listaProveedores");
+    div.innerHTML = "";
+
+    if (isAdmin) {
+      // Modo administrador: mostrar tabla con acciones
+      if (proveedores.length === 0) {
+        div.innerHTML = "<p>No hay proveedores registrados</p>";
+        return;
+      }
+
+      const table = document.createElement('table');
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Empresa</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${proveedores.map((proveedor, index) => `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${proveedor.nombre || proveedor.empresa}</td>
+              <td>${proveedor.correo}</td>
+              <td>${proveedor.telefono}</td>
+              <td>${proveedor.direccion}</td>
+              <td class="admin-controls">
+                <button class="btn-sm btn-edit" onclick="editarProveedor(${index})">Editar</button>
+                <button class="btn-sm btn-delete" onclick="eliminarProveedor(${index})">Eliminar</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+      div.appendChild(table);
+    } else {
+      // Modo normal: mostrar lista simple
+      proveedores.forEach((p, i) => {
+        const item = document.createElement("div");
+        item.textContent = `${i + 1}. ${p.nombre || p.empresa} - ${p.correo} - ${p.telefono}`;
+        div.appendChild(item);
+      });
+    }
+  }
+
+  // Funciones para eliminar
+  window.eliminarUsuario = function(index) {
+    if (confirm('¿Estás seguro de eliminar este usuario?')) {
+      const usuarios = JSON.parse(localStorage.getItem("usuariosRegistrados")) || [];
+      usuarios.splice(index, 1);
+      localStorage.setItem("usuariosRegistrados", JSON.stringify(usuarios));
+      mostrarUsuarios();
+    }
+  };
+
+  window.eliminarProveedor = function(index) {
+    if (confirm('¿Estás seguro de eliminar este proveedor?')) {
+      const proveedores = JSON.parse(localStorage.getItem("proveedoresRegistrados")) || [];
+      proveedores.splice(index, 1);
+      localStorage.setItem("proveedoresRegistrados", JSON.stringify(proveedores));
+      mostrarProveedores();
+    }
+  };
+
+  window.editarUsuario = function(index) {
+    const usuarios = JSON.parse(localStorage.getItem("usuariosRegistrados")) || [];
+    const usuario = usuarios[index];
+    
+    const form = document.createElement('div');
+    form.className = 'edit-form';
+    form.innerHTML = `
+      <h3>Editar Usuario #${index + 1}</h3>
+      <form id="editUserForm">
+        <label>Nombre:
+          <input type="text" id="editUserName" value="${usuario.nombre}" required>
+        </label>
+        
+        <label>Correo:
+          <input type="email" id="editUserEmail" value="${usuario.correo}" required>
+        </label>
+        
+        <label>Teléfono:
+          <input type="text" id="editUserPhone" value="${usuario.telefono}" required>
+        </label>
+        
+        <label>Dirección:
+          <textarea id="editUserAddress">${usuario.direccion}</textarea>
+        </label>
+        
+        <div style="margin-top: 15px;">
+          <button type="submit" class="btn-sm btn-edit">Guardar Cambios</button>
+          <button type="button" class="btn-sm btn-delete" onclick="this.parentElement.parentElement.parentElement.remove()">Cancelar</button>
+        </div>
+      </form>
+    `;
+    
+    const row = document.querySelector(`#listaUsuarios table tbody tr:nth-child(${index + 1})`);
+    row.insertAdjacentElement('afterend', form);
+    
+    form.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      usuario.nombre = document.getElementById('editUserEmail').value;
+      usuario.correo = document.getElementById('editUserEmail').value;
+      usuario.telefono = document.getElementById('editUserPhone').value;
+      usuario.direccion = document.getElementById('editUserAddress').value;
+      
+      usuarios[index] = usuario;
+      localStorage.setItem("usuariosRegistrados", JSON.stringify(usuarios));
+      
+      mostrarUsuarios();
+    });
+  };
+
+  window.editarProveedor = function(index) {
+    const proveedores = JSON.parse(localStorage.getItem("proveedoresRegistrados")) || [];
+    const proveedor = proveedores[index];
+    
+    const form = document.createElement('div');
+    form.className = 'edit-form';
+    form.innerHTML = `
+      <h3>Editar Proveedor #${index + 1}</h3>
+      <form id="editProviderForm">
+        <label>Empresa:
+          <input type="text" id="editProviderName" value="${proveedor.nombre || proveedor.empresa}" required>
+        </label>
+        
+        <label>Correo:
+          <input type="email" id="editProviderEmail" value="${proveedor.correo}" required>
+        </label>
+        
+        <label>Teléfono:
+          <input type="text" id="editProviderPhone" value="${proveedor.telefono}" required>
+        </label>
+        
+        <label>Dirección:
+          <textarea id="editProviderAddress">${proveedor.direccion}</textarea>
+        </label>
+        
+        <div style="margin-top: 15px;">
+          <button type="submit" class="btn-sm btn-edit">Guardar Cambios</button>
+          <button type="button" class="btn-sm btn-delete" onclick="this.parentElement.parentElement.parentElement.remove()">Cancelar</button>
+        </div>
+      </form>
+    `;
+    
+    const row = document.querySelector(`#listaProveedores table tbody tr:nth-child(${index + 1})`);
+    row.insertAdjacentElement('afterend', form);
+    
+    form.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Actualizar datos
+      proveedor.nombre = document.getElementById('editProviderName').value;
+      proveedor.correo = document.getElementById('editProviderEmail').value;
+      proveedor.telefono = document.getElementById('editProviderPhone').value;
+      proveedor.direccion = document.getElementById('editProviderAddress').value;
+      
+      // Guardar cambios
+      proveedores[index] = proveedor;
+      localStorage.setItem("proveedoresRegistrados", JSON.stringify(proveedores));
+      
+      // Actualizar vista
+      mostrarProveedores();
+    });
+  };
+
+  mostrarUsuarios();
+  mostrarProveedores();
+});
+</script>
+<script>
+// Código para activar modo admin directamente en consultas.html
+document.addEventListener('keydown', function(e) {
+    // Solo permitir teclas alfanuméricas
+    if (e.key.length === 1 && e.key.match(/[a-z0-9]/i)) {
+        secretCode.push(e.key);
+        if (secretCode.length > adminCode.length) {
+            secretCode.shift();
+        }
+        checkCode();
+    }
+});
+
+const secretCode = [];
+const adminCode = "admin123"; // Cambia esto si usas otro código
+
+function checkCode() {
+    if (secretCode.join('') === adminCode) {
+        // Activar modo admin
+        sessionStorage.setItem('adminAccess', 'granted');
+        
+        // Recargar para aplicar cambios
+        location.reload();
+    }
+}
+
+// Si ya está activo, mostrar controles
+if (sessionStorage.getItem('adminAccess') === 'granted') {
+    document.addEventListener('DOMContentLoaded', () => {
+        // Forzar mostrar controles admin
+        mostrarUsuarios();
+        mostrarProveedores();
+    });
+}
+</script>
+<!-- Al final del body de todas tus páginas -->
+<script src="admin-check.js"></script>
+</body>
+</html>

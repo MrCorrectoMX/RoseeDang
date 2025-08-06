@@ -1,0 +1,16 @@
+<!-- WebContent/WEB-INF/web.xml -->
+<web-app xmlns="http://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://jakarta.ee/xml/ns/jakartaee http://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <servlet>
+        <servlet-name>RegistroUsuario</servlet-name>
+        <servlet-class>RegistroUsuario</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RegistroUsuario</servlet-name>
+        <url-pattern>/registro</url-pattern>
+    </servlet-mapping>
+</web-app>

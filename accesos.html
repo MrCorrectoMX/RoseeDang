@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Accesos - Calzado Style</title>
+  <link rel="stylesheet" href="CSSP03.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      margin: 0; padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .panel {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .panel a {
+      display: block;
+      padding: 20px;
+      background-color: #f3f3f3;
+      border: 2px solid #aaa;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+      text-align: center;
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+    .panel a:hover {
+      background-color: #ddd;
+      border-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header class="contenidoPrincipal">
+  <nav class="navegacionPrincipal">
+    <a href="index.html"><img src="Imagenes/logo.png" alt="Logo" class="navLogo"></a>
+  </nav>
+  <hr>
+</header>
+
+<main>
+  <h2>Panel de Accesos</h2>
+  <div class="panel">
+    <a href="calzadod.html">Catálogo Dama</a>
+    <a href="calzadoh.html">Catálogo Caballero</a>
+    <a href="#">Catálogo Otros</a>
+    <a href="registro.html">Registro Cliente</a>
+    <a href="proveedores.html">Registro Proveedor</a>
+    <a href="productos.html">Registro Producto</a>
+    <a href="facturas.html">Facturas</a>
+  </div>
+</main>
+
+<footer class="piePagina" style="text-align:center; margin-top: 40px;">
+  © 2025 Calzado Style. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>

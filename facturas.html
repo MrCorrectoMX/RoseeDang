@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Facturas</title>
+<link rel="stylesheet" href="CSSP03.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" />
+</head>
+<body>
+
+<header class="contenidoPrincipal">
+  <nav class="navegacionPrincipal">
+    <a href="index.html"><img src="Imagenes/logo.png" alt="Logo Unicorn" class="navLogo"></a>
+    <ul class="navMenu">
+      <li><a href="calzadod.html">Mujer</a></li>
+      <li><a href="calzadoh.html">Hombre</a></li>
+      <li><a href="#">Catálogos</a></li>
+      <li><a href="#">Contacto</a></li>
+      <li><a href="consultas.html">Proveedores</a></li>
+      <li><a href="clientes.html">Clientes</a></li>
+      <li><a href="compras.html">Compras</a></li>
+      <li><a href="facturas.html" style="color:#b94e48; border-bottom:2px solid #b94e48;">Facturas</a></li>
+    </ul>
+    <ul class="navMenuDerecha">
+      <li><a href="#"><i class="fas fa-search"></i> Buscar</a></li>
+    </ul>
+  </nav>
+  <hr>
+</header>
+
+<section class="contenidoPrincipal">
+<h2 style="text-align: center; margin: 30px 0; color:#b94e48;">Facturas Registradas</h2>
+
+<div id="listaFacturas" style="max-width:800px; margin:auto; background:#fefefe; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+  <!-- Aquí se mostrarán las facturas -->
+</div>
+
+</section>
+
+<footer class="piePagina">
+© 2025 Calzado Style. Todos los derechos reservados.
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const contenedor = document.getElementById("listaFacturas");
+  const facturas = JSON.parse(localStorage.getItem("facturas")) || [];
+
+  if (facturas.length === 0) {
+    contenedor.innerHTML = "<p style='text-align:center;'>No hay facturas registradas.</p>";
+    return;
+  }
+
+  facturas.forEach(factura => {
+    const div = document.createElement("div");
+    div.style.border = "1px solid #ccc";
+    div.style.padding = "15px";
+    div.style.marginBottom = "20px";
+    div.style.borderRadius = "8px";
+
+    div.innerHTML = `
+      <h3 style="color:#b94e48;">Factura #${factura.id}</h3>
+      <p><strong>Proveedor:</strong> ${factura.proveedor}</p>
+      <p><strong>Fecha:</strong> ${factura.fecha}</p>
+      <h4>Productos:</h4>
+      <ul style="padding-left:20px;">
+        ${factura.productos.map(p => `
+          <li>
+            ${p.nombre} — Cantidad: ${p.cantidad}, Precio: $${p.precio.toFixed(2)}, Subtotal: $${p.total.toFixed(2)}
+          </li>
+        `).join("")}
+      </ul>
+      <p><strong>Total:</strong> $${factura.total.toFixed(2)}</p>
+      <button onclick="imprimirFactura(${factura.id})" class="boton" style="margin-top:10px;">Imprimir</button>
+    `;
+    contenedor.appendChild(div);
+  });
+});
+
+function imprimirFactura(id) {
+  const facturas = JSON.parse(localStorage.getItem("facturas")) || [];
+  const factura = facturas.find(f => f.id === id);
+  if (!factura) return alert("Factura no encontrada");
+
+  const ventana = window.open("", "_blank");
+  ventana.document.write(`
+    <html>
+    <head>
+    <title>Factura #${factura.id}</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin:20px; }
+      h2 { color:#b94e48; }
+      ul { padding-left:20px; }
+    </style>
+    </head>
+    <body>
+      <h2>Factura #${factura.id}</h2>
+      <p><strong>Proveedor:</strong> ${factura.proveedor}</p>
+      <p><strong>Fecha:</strong> ${factura.fecha}</p>
+      <h4>Productos:</h4>
+      <ul>
+        ${factura.productos.map(p => `
+          <li>
+            ${p.nombre} — Cantidad: ${p.cantidad}, Precio: $${p.precio.toFixed(2)}, Subtotal: $${p.total.toFixed(2)}
+          </li>
+        `).join("")}
+      </ul>
+      <p><strong>Total:</strong> $${factura.total.toFixed(2)}</p>
+    </body>
+    </html>
+  `);
+  ventana.document.close();
+  ventana.print();
+}
+</script>
+
+</body>
+</html>

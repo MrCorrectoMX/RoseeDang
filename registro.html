@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro</title>
+    <link rel="stylesheet" href="CSSP03.css">
+    <style>
+    /* Estilos Generales */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+        line-height: 1.6;
+    }
+    
+    main {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    h2, h3, h4 {
+        text-align: center;
+        color: #b94e48;
+    }
+    
+    h2 {
+        margin-top: 20px;
+        font-size: 1.8rem;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #b94e48;
+    }
+    
+    h3 {
+        background-color: #b94e48;
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 0;
+    }
+    
+    /* Botones */
+    .button-group button {
+        background-color: #b94e48;
+        color: white;
+        padding: 12px 30px;
+        margin: 0 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .button-group button:hover {
+        background-color: #9a3e39;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Formularios */
+    .formulario {
+        display: none;
+        margin-top: 25px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    
+    form {
+        padding: 20px;
+        background: white;
+    }
+    
+    form label {
+        display: block;
+        margin-top: 15px;
+        color: #555;
+        font-weight: 500;
+    }
+    
+    form input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border 0.3s;
+    }
+    
+    form input:focus {
+        border-color: #b94e48;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(185, 78, 72, 0.2);
+    }
+    
+    form button[type="submit"] {
+        margin-top: 20px;
+        background-color: #b94e48;
+        color: white;
+        padding: 14px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    form button[type="submit"]:hover {
+        background-color: #9a3e39;
+    }
+    
+    /* Listas */
+    .lista {
+        margin: 20px auto;
+        padding: 15px;
+        background: #f9f9f9;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+    
+    .lista div {
+        padding: 12px 8px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .lista div:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+    
+    .lista div:last-child {
+        border-bottom: none;
+    }
+    
+    /* Secciones */
+    .form-section {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f9f9f9;
+        border-radius: 6px;
+        border-left: 4px solid #b94e48;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .button-group button {
+            width: 80%;
+            margin: 0 auto;
+        }
+        
+        form {
+            padding: 15px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        main {
+            padding: 10px;
+        }
+        
+        form input {
+            padding: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header class="contenidoPrincipal">
+    <nav class="navegacionPrincipal">
+        <a href="index.html"><img src="Imagenes/logo.png" alt="Logo" class="navLogo"></a>
+        <ul class="navMenu">
+            <li><a href="calzadod.html">Mujer</a></li>
+            <li><a href="calzadoh.html">Hombre</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Selecciona qué deseas registrar</h2>
+
+    <div class="button-group">
+        <button id="btnCliente">Registrar Cliente</button>
+        <button id="btnProveedor">Registrar Proveedor</button>
+    </div>
+
+    <!-- Formulario para Cliente -->
+    <section id="formCliente" class="formulario">
+        <h3>Formulario Cliente</h3>
+        <form id="registroForm">
+            <label for="cliente_nombre">Nombre:</label>
+            <input id="cliente_nombre" type="text" required>
+
+            <label for="cliente_correo">Correo:</label>
+            <input id="cliente_correo" type="email" required>
+
+            <label for="cliente_lada">Lada:</label>
+            <input id="cliente_lada" type="text" value="+52" required>
+
+            <label for="cliente_telefono">Teléfono:</label>
+            <input id="cliente_telefono" type="text" placeholder="123-456-7890" required>
+
+            <label for="cliente_contrasena">Contraseña:</label>
+            <input id="cliente_contrasena" type="password" required>
+
+            <label for="cliente_confirmar">Confirmar Contraseña:</label>
+            <input id="cliente_confirmar" type="password" required>
+
+            <label for="cliente_calle">Calle:</label>
+            <input id="cliente_calle" type="text" required>
+
+            <label for="cliente_num_int">Número Interior:</label>
+            <input id="cliente_num_int" type="text">
+
+            <label for="cliente_num_ext">Número Exterior:</label>
+            <input id="cliente_num_ext" type="text">
+
+            <label for="cliente_colonia">Colonia:</label>
+            <input id="cliente_colonia" type="text" required>
+
+            <label for="cliente_cp">Código Postal:</label>
+            <input id="cliente_cp" type="text" required>
+
+            <label for="cliente_ciudad">Ciudad:</label>
+            <input id="cliente_ciudad" type="text" required>
+
+            <label for="cliente_estado">Estado:</label>
+            <input id="cliente_estado" type="text" required>
+
+            <label for="cliente_pais">País:</label>
+            <input id="cliente_pais" type="text" required>
+
+            <label for="cliente_referencias">Referencias:</label>
+            <input id="cliente_referencias" type="text">
+
+            <button type="submit">Registrar Cliente</button>
+        </form>
+
+        <h4>Clientes Registrados</h4>
+        <div id="listaUsuarios" class="lista"></div>
+    </section>
+
+    <!-- Formulario para Proveedor -->
+    <section id="formProveedor" class="formulario">
+        <h3>Formulario Proveedor</h3>
+        <form id="registroProveedorForm">
+            <label for="proveedor_nombre_empresa">Nombre Empresa:</label>
+            <input id="proveedor_nombre_empresa" type="text" required>
+
+            <label for="proveedor_correo">Correo:</label>
+            <input id="proveedor_correo" type="email" required>
+
+            <label for="proveedor_lada">Lada:</label>
+            <input id="proveedor_lada" type="text" value="+52" required>
+
+            <label for="proveedor_telefono">Teléfono:</label>
+            <input id="proveedor_telefono" type="text" placeholder="123-456-7890" required>
+
+            <label for="proveedor_contrasena">Contraseña:</label>
+            <input id="proveedor_contrasena" type="password" required>
+
+            <label for="proveedor_confirmar">Confirmar Contraseña:</label>
+            <input id="proveedor_confirmar" type="password" required>
+
+            <label for="proveedor_calle">Calle:</label>
+            <input id="proveedor_calle" type="text" required>
+
+            <label for="proveedor_num_int">Número Interior:</label>
+            <input id="proveedor_num_int" type="text">
+
+            <label for="proveedor_num_ext">Número Exterior:</label>
+            <input id="proveedor_num_ext" type="text">
+
+            <label for="proveedor_colonia">Colonia:</label>
+            <input id="proveedor_colonia" type="text" required>
+
+            <label for="proveedor_cp">Código Postal:</label>
+            <input id="proveedor_cp" type="text" required>
+
+            <label for="proveedor_ciudad">Ciudad:</label>
+            <input id="proveedor_ciudad" type="text" required>
+
+            <label for="proveedor_estado">Estado:</label>
+            <input id="proveedor_estado" type="text" required>
+
+            <label for="proveedor_pais">País:</label>
+            <input id="proveedor_pais" type="text" required>
+
+            <label for="proveedor_referencias">Referencias:</label>
+            <input id="proveedor_referencias" type="text">
+
+            <button type="submit">Registrar Proveedor</button>
+        </form>
+
+        <h4>Proveedores Registrados</h4>
+        <div id="listaProveedores" class="lista"></div>
+    </section>
+
+</main>
+<!-- Al final del body de todas tus páginas -->
+<script src="admin-check.js"></script>
+<script src="registro.js"></script>
+</body>
+</html>
